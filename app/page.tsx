@@ -1,7 +1,7 @@
 import { siteUrl } from "./site-info";
 import PhinixCredit from "./PhinixCredit";
 import WhatsAppIcon from "./WhatsAppIcon";
-import GardenComparison from "./GardenComparison";
+import ProjectComparison from "./ProjectComparison";
 import LegalLinks from "./LegalLinks";
 
 const services = [
@@ -335,7 +335,7 @@ export default function Home() {
       </section>
 
       <div id="einsatz">
-        <GardenComparison />
+        <ProjectComparison />
       </div>
 
       <section className="showcase work-examples">

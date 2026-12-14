@@ -24,8 +24,8 @@ before(async () => {
 });
 
 // Read attributes independently of the order produced by React's server renderer.
-function elements(tag) {
-  const tags = markup.matchAll(new RegExp(`<${tag}\\b[^>]*>`, "gi"));
+function elements(tag, html = markup) {
+  const tags = html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, "gi"));
   return Array.from(tags, ([tagHtml]) => Object.fromEntries(
     Array.from(tagHtml.matchAll(/\s([\w:-]+)="([^"]*)"/g), ([, name, value]) => [name.toLowerCase(), value]),
   ));
@@ -96,6 +96,30 @@ test("serves accessible local WebP photographs for the services", async () => {
     const file = await readFile(new URL(`../public${path}`, import.meta.url));
     assert.equal(file.toString("ascii", 0, 4), "RIFF");
     assert.equal(file.toString("ascii", 8, 12), "WEBP");
+  }
+});
+
+test("shows the three rooms first and keeps comparisons relevant to each service", async () => {
+  const { default: worker } = await import("../dist/server/index.js");
+  const rooms = ["Dachzimmer", "Esszimmer", "Keller"];
+  const choices = (html) => elements("button", html).filter((button) => "aria-pressed" in button);
+  const labels = (buttons) => buttons.map((button) => button["aria-label"]);
+  const home = choices(markup);
+  assert.deepEqual(labels(home.slice(0, 3)), rooms);
+  assert.equal(home.length, 9);
+  assert.equal(home[0]["aria-pressed"], "true");
+  assert.equal(elements("img").filter((img) => img.src === "/einsaetze/dachzimmer.jpg" && img.alt).length, 2);
+
+  for (const [slug, expected] of [["entruempelung", rooms], ["gartenpflege", labels(home.slice(3))]]) {
+    const response = await worker.fetch(
+      new Request(`${liveUrl}/leistungen/${slug}`),
+      { ASSETS: { fetch: async () => new Response(null, { status: 404 }) } },
+      { waitUntil() {}, passThroughOnException() {} },
+    );
+    assert.equal(response.status, 200);
+    const buttons = choices((await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ""));
+    assert.deepEqual(labels(buttons), expected);
+    assert.equal(buttons[0]["aria-pressed"], "true");
   }
 });
 

@@ -1,9 +1,33 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./garden-comparison.module.css";
+import styles from "./project-comparison.module.css";
 
-const projects = [
+const rooms = [
+  {
+    id: "dachzimmer",
+    source: "tall",
+    title: "Dachzimmer",
+    before: "Unter der Dachschräge stehen Schränke, ein Stuhl und abgestellte Gegenstände.",
+    after: "Das Dachzimmer ist ausgeräumt. Der graue Teppichboden liegt frei.",
+  },
+  {
+    id: "esszimmer",
+    source: "compact",
+    title: "Esszimmer",
+    before: "Ein Esstisch mit Stühlen steht auf einem Teppich vor der Schrankwand.",
+    after: "Das Esszimmer ist leer und das Parkett ist wieder zu sehen.",
+  },
+  {
+    id: "keller",
+    source: "compact",
+    title: "Keller",
+    before: "Schränke und ein Tisch mit Geschirr und Flaschen füllen den Kellerraum.",
+    after: "Die Möbel und Gegenstände sind entfernt. Der Betonboden ist frei.",
+  },
+] as const;
+
+const gardens = [
   {
     id: "strassenhecke",
     source: "separate",
@@ -48,10 +72,24 @@ const projects = [
   },
 ] as const;
 
-type Project = (typeof projects)[number];
+const galleries = {
+  alle: { title: "N-Service im Einsatz", projects: [...rooms, ...gardens] },
+  entruempelung: { title: "Entrümpelung", projects: rooms },
+  gartenpflege: { title: "Gartenpflege im Einsatz", projects: gardens },
+};
+
+type Project = (typeof galleries.alle.projects)[number];
+
+const dimensions = {
+  tall: { width: 1448, height: 1086 },
+  compact: { width: 720, height: 360 },
+  wide: { width: 1600, height: 800 },
+  separate: { width: 1600, height: 1200 },
+};
 
 function Comparison({ project }: { project: Project }) {
   const separate = project.source === "separate";
+  const compact = project.source === "compact";
   const [split, setSplit] = useState(50);
   const [manual, setManual] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
@@ -90,9 +128,20 @@ function Comparison({ project }: { project: Project }) {
 
   return (
     <div className={styles.frame} ref={frame}>
+      {compact && (
+        <svg width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            {/* Sharpen the small originals at display size without replacing photo details. */}
+            <filter id="vergleich-schaerfe" colorInterpolationFilters="sRGB">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="soft" />
+              <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.65" k3="-0.65" />
+            </filter>
+          </defs>
+        </svg>
+      )}
       {(["nachher", "vorher"] as const).map((side) => {
         const before = side === "vorher";
-        const src = separate ? `${project.id}-${side}` : `${project.id}-1600`;
+        const suffix = separate ? `-${side}` : project.source === "wide" ? "-1600" : "";
         return (
           <div
             key={side}
@@ -101,10 +150,11 @@ function Comparison({ project }: { project: Project }) {
           >
             <img
               className={separate ? styles.full : before ? styles.left : styles.right}
-              src={`/einsaetze/${src}.jpg`}
+              data-format={project.source}
+              style={compact ? { filter: "url(#vergleich-schaerfe)" } : undefined}
+              src={`/einsaetze/${project.id}${suffix}.jpg`}
               alt={before ? "Vorher. " + project.before : "Nachher. " + project.after}
-              width={1600}
-              height={separate ? 1200 : 800}
+              {...dimensions[project.source]}
               loading="lazy"
               decoding="async"
               draggable="false"
@@ -134,24 +184,27 @@ function Comparison({ project }: { project: Project }) {
   );
 }
 
-export default function GardenComparison() {
+export default function ProjectComparison({ service = "alle" }: { service?: keyof typeof galleries }) {
+  const { title, projects } = galleries[service];
   const [project, setProject] = useState<Project>(projects[0]);
   return (
-    <section className={styles.gallery} id="vorher-nachher" aria-labelledby="gartenvergleich">
+    <section className={styles.gallery} id="vorher-nachher" aria-labelledby="projektvergleich">
       <div className={styles.intro}>
-        <p className="kicker">Gartenpflege im Einsatz</p>
-        <h2 id="gartenvergleich">Vorher <span>&amp;</span> nachher</h2>
+        <p className="kicker">{title}</p>
+        <h2 id="projektvergleich">Vorher <span>&amp;</span> nachher</h2>
         <p><span className={styles.motionHint}>Beim Scrollen verschiebt sich die Trennlinie. </span>Sie können die Linie ziehen oder mit den Pfeiltasten bewegen.</p>
       </div>
       <Comparison key={project.id} project={project} />
       <div className={styles.selection}>
         <h3 aria-live="polite">{project.title}</h3>
-        <div className={styles.thumbs} role="group" aria-label="Gartenmotiv auswählen">
+        <div className={styles.thumbs} role="group" aria-label="Motiv auswählen">
           {projects.map((item) => (
             <button type="button" key={item.id} aria-pressed={project === item}
               aria-label={item.title} title={item.title} onClick={() => setProject(item)}>
               <img src={`/einsaetze/${item.id}.jpg`} alt="" loading="lazy"
-                width="720" height="360" className={styles.right} />
+                data-format={item.source}
+                {...(item.source === "tall" ? dimensions.tall : dimensions.compact)}
+                className={item.source === "tall" || item.source === "compact" ? styles.left : styles.right} />
             </button>
           ))}
         </div>

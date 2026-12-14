@@ -52,6 +52,11 @@
 }
 .left { left: -1.5%; }
 .right { right: -1.5%; }
+/* The taller diptych has more ceiling and floor than the other pairs. */
+.gallery img[data-format="tall"] {
+  bottom: 50%;
+  transform: translateY(50%);
+}
 .before, .after {
   position: absolute;
   top: 16px;
@@ -113,13 +118,17 @@
     padding-inline: 22px;
   }
   .intro p:last-child { max-width: 54ch; }
-  .thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .thumbs { gap: 10px; }
   .selection h3 { margin-bottom: .85rem; }
 }
-@media (max-width: 500px) {
-  .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 621px) and (max-width: 860px) {
+  .thumbs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px), (min-width: 861px) {
   .thumbs button { aspect-ratio: 1.8; }
   .thumbs button img { bottom: -28%; }
+}
+@media (max-width: 500px) {
   .before, .after { top: 10px; font-size: .75rem; padding: .3rem .6rem; }
   .before { left: 10px; }
   .after { right: 10px; }

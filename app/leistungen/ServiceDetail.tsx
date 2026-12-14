@@ -4,7 +4,7 @@ import { siteUrl } from "../site-info";
 import WhatsAppIcon from "../WhatsAppIcon";
 import PhinixCredit from "../PhinixCredit";
 import LegalLinks from "../LegalLinks";
-import GardenComparison from "../GardenComparison";
+import ProjectComparison from "../ProjectComparison";
 import type { ServicePage } from "./service-data";
 import styles from "./service-detail.module.css";
 
@@ -97,7 +97,9 @@ export default function ServiceDetail({ service }: { service: ServicePage }) {
             ))}</dl>
           </div>
         </section>
-        {service.slug === "gartenpflege" && <GardenComparison />}
+        {(service.slug === "gartenpflege" || service.slug === "entruempelung") && (
+          <ProjectComparison key={service.slug} service={service.slug} />
+        )}
         <section className={`${styles.wrap} ${styles.inquiry}`} id="anfrage" aria-labelledby="vorbereitung">
           <div>
             <h2 id="vorbereitung">{service.preparationHeading}</h2>
