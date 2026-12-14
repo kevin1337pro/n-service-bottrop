@@ -1,22 +1,18 @@
+import { siteUrl } from "./site-info";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const title = "N-Service Bottrop – Entrümpelung, Gartenpflege & Hausmeisterservice";
+const description = "N-Service aus Bottrop-Kirchhellen übernimmt Entrümpelung, Gartenpflege, Reinigung, Hausmeisterservice und Transporte. Fragen Sie Viktor Nesterenko direkt an.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://n-service-bottrop.de"),
+  metadataBase: new URL(siteUrl),
+  referrer: "no-referrer",
   title: {
-    default: "N-Service Bottrop | Service rund ums Haus",
+    default: title,
     template: "%s | N-Service Bottrop",
   },
-  description:
-    "Entrümpelung, Gartenpflege, Reinigung, Hausmeisterservice und Transporte in Bottrop-Kirchhellen und Umgebung.",
-  keywords: [
-    "Entrümpelung Bottrop",
-    "Haushaltsauflösung Bottrop",
-    "Gartenpflege Kirchhellen",
-    "Hausmeisterservice Bottrop",
-    "Reinigung Bottrop",
-    "Transport Bottrop",
-  ],
+  description,
   authors: [{ name: "N-Service, Viktor Nesterenko" }],
   creator: "N-Service",
   alternates: { canonical: "/" },
@@ -35,16 +31,15 @@ export const metadata: Metadata = {
     locale: "de_DE",
     url: "/",
     siteName: "N-Service Bottrop",
-    title: "N-Service – Alles rund ums Haus",
-    description:
-      "Entrümpelung, Garten, Reinigung, Hausmeisterservice und Transporte in Bottrop-Kirchhellen & Umgebung.",
-    images: [{ url: "/og.png", width: 1744, height: 910, alt: "N-Service – Alles rund ums Haus in Bottrop-Kirchhellen" }],
+    title,
+    description,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "N-Service – Alles rund ums Haus in Bottrop-Kirchhellen" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "N-Service – Alles rund ums Haus",
-    description: "Zuverlässiger Service in Bottrop-Kirchhellen & Umgebung.",
-    images: ["/og.png"],
+    title,
+    description,
+    images: ["/og.jpg"],
   },
   robots: { index: true, follow: true },
 };

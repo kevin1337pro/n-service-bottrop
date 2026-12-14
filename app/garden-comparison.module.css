@@ -1,0 +1,126 @@
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  grid-template-areas: "photo intro" "photo selection";
+  align-content: center;
+  column-gap: clamp(36px, 6vw, 100px);
+  row-gap: clamp(24px, 3vw, 54px);
+  max-width: 1422px;
+  padding: clamp(64px, 8vw, 120px) 5vw;
+  margin: auto;
+  color: #fff;
+  scroll-margin-top: 1rem;
+}
+
+.intro { grid-area: intro; align-self: end; }
+.intro p:first-child { color: #c4cdc2; margin: 0 0 1.2rem; }
+.intro h2 { font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1.02; letter-spacing: -.05em; font-weight: 700; }
+.intro h2 span { color: var(--green-bright); }
+.intro p:last-child { color: #c0c6c1; line-height: 1.6; margin-top: 1rem; max-width: 42ch; }
+.selection { grid-area: selection; align-self: start; }
+.selection h3 { font-size: clamp(1.15rem, 1.7vw, 1.55rem); font-weight: 650; letter-spacing: -.025em; margin-bottom: 1rem; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.thumbs button, .frame {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: #2a322c;
+  border-radius: 6px;
+}
+.thumbs button { cursor: pointer; opacity: .68; transition: opacity .2s ease; }
+.thumbs button:hover, .thumbs button:focus-visible, .thumbs button[aria-pressed="true"] { opacity: 1; }
+.thumbs button[aria-pressed="true"] { outline: 2px solid var(--green-bright); outline-offset: 3px; }
+.thumbs button:focus-visible, .frame:focus-within { outline: 3px solid white; outline-offset: 4px; }
+.frame {
+  grid-area: photo;
+  align-self: center;
+  user-select: none;
+  isolation: isolate;
+  border-radius: 12px;
+}
+.layer, .range, .full { position: absolute; inset: 0; width: 100%; height: 100%; }
+.full { object-fit: cover; }
+
+/* The supplied diptychs have a border and a caption across the top. */
+.left, .right {
+  position: absolute;
+  width: 206%;
+  max-width: none;
+  height: auto;
+  bottom: -7%;
+}
+.left { left: -1.5%; }
+.right { right: -1.5%; }
+.before, .after {
+  position: absolute;
+  top: 16px;
+  padding: .38rem .8rem;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 700;
+  background: #101914df;
+  color: white;
+}
+.before { left: 16px; }
+.after { right: 16px; }
+.divider {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 10px #0006;
+}
+.grip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(40px, 4vw, 52px);
+  aspect-ratio: 1;
+  border: 2px solid white;
+  background: var(--green-bright);
+  border-radius: 50%;
+  box-shadow: 0 4px 14px #0004;
+}
+.grip::before, .grip::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(135deg);
+}
+.grip::after { transform: rotate(-45deg); }
+.range { opacity: 0; cursor: ew-resize; touch-action: pan-y; margin: 0; appearance: none; }
+.range::-webkit-slider-thumb { appearance: none; width: 2px; height: 100%; }
+.range::-moz-range-thumb { border: 0; width: 2px; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motionHint { display: none; }
+}
+
+@media (max-width: 860px) {
+  .gallery {
+    max-width: 700px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "photo" "selection";
+    padding-inline: 22px;
+  }
+  .intro p:last-child { max-width: 54ch; }
+  .thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .selection h3 { margin-bottom: .85rem; }
+}
+@media (max-width: 500px) {
+  .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .thumbs button { aspect-ratio: 1.8; }
+  .thumbs button img { bottom: -28%; }
+  .before, .after { top: 10px; font-size: .75rem; padding: .3rem .6rem; }
+  .before { left: 10px; }
+  .after { right: 10px; }
+}

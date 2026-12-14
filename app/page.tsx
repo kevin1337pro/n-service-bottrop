@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
-import PhinixBanner from "./PhinixBanner";
-
-export const metadata: Metadata = {
-  title: "Entrümpelung, Garten & Hausmeisterservice",
-  description:
-    "N-Service in Bottrop-Kirchhellen: Entrümpelung, Haushaltsauflösung, Gartenpflege, Reinigung, Hausmeisterservice, Transporte und Abholungen.",
-};
+import { siteUrl } from "./site-info";
+import PhinixCredit from "./PhinixCredit";
+import WhatsAppIcon from "./WhatsAppIcon";
+import GardenComparison from "./GardenComparison";
+import LegalLinks from "./LegalLinks";
 
 const services = [
   {
@@ -13,7 +10,8 @@ const services = [
     icon: "clearance",
     title: "Entrümpelung & Haushaltsauflösung",
     text: "Von einzelnen Räumen bis zur vollständigen Haushaltsauflösung – Umfang und Vorgehen werden vorab persönlich abgestimmt.",
-    keywords: "Wohnung · Keller · Garage",
+    slug: "entruempelung",
+    linkLabel: "Entrümpelung im Detail",
     details: [
       "Keller, Dachboden und Garage",
       "Wohnungen und komplette Haushalte",
@@ -25,7 +23,8 @@ const services = [
     icon: "garden",
     title: "Garten- & Grünpflege",
     text: "Einmalige Unterstützung oder wiederkehrende Pflege für private Gärten, Grundstücke und kleinere Grünflächen.",
-    keywords: "Rasen · Hecken · Baumschnitt",
+    slug: "gartenpflege",
+    linkLabel: "Gartenpflege im Detail",
     details: [
       "Rasen- und Beetpflege",
       "Hecken-, Strauch- und Baumschnitt",
@@ -37,7 +36,8 @@ const services = [
     icon: "cleaning",
     title: "Reinigung",
     text: "Gründliche Reinigung für ausgewählte Innen- und Außenbereiche – passend zu Fläche, Material und Verschmutzung.",
-    keywords: "Objekt · Außenbereich · Hochdruck",
+    slug: "reinigung",
+    linkLabel: "Reinigung im Detail",
     details: [
       "Terrassen, Wege und Einfahrten",
       "Gemeinschafts- und Außenflächen",
@@ -49,7 +49,8 @@ const services = [
     icon: "caretaker",
     title: "Hausmeisterservice",
     text: "Ein verlässlicher Ansprechpartner für regelmäßig anfallende Aufgaben rund um Immobilie und Grundstück.",
-    keywords: "Kontrolle · Pflege · Kleinaufgaben",
+    slug: "hausmeisterservice",
+    linkLabel: "Hausmeisterservice im Detail",
     details: [
       "Kontrollgänge nach Vereinbarung",
       "Pflege von Außenbereichen",
@@ -61,7 +62,8 @@ const services = [
     icon: "transport",
     title: "Transporte & Abholungen",
     text: "Abholung, Tragehilfe und Transport sperriger Gegenstände in Bottrop und der näheren Umgebung.",
-    keywords: "Abholung · Transport · Lieferung",
+    slug: "transporte",
+    linkLabel: "Transporte im Detail",
     details: [
       "Möbel und sperrige Gegenstände",
       "Abholungen und Lieferfahrten",
@@ -100,34 +102,49 @@ function ServiceIcon({ name }: { name: ServiceIconName }) {
 
 const workImages = [
   {
-    src: "/services/baumschnitt.jpg",
+    src: "/services/baumschnitt.webp",
+    srcSet: "/services/baumschnitt-480.webp 480w, /services/baumschnitt.webp 1020w",
+    width: 1020,
+    height: 680,
     title: "Baumschnitt",
     detail: "Sicher & fachgerecht",
-    alt: "Professioneller Baumschnitt mit Teleskop-Astsäge in einem Garten in Bottrop",
+    alt: "Eine frische Schnittstelle an einem Obstbaumast im Garten.",
   },
   {
-    src: "/services/gartenarbeit.jpg",
+    src: "/services/gartenarbeit.webp",
+    srcSet: "/services/gartenarbeit-768.webp 768w, /services/gartenarbeit.webp 1536w",
+    width: 1536,
+    height: 1024,
     title: "Gartenarbeit",
     detail: "Sauber gepflegt",
-    alt: "N-Service Mitarbeiter bei der Heckenpflege in einem privaten Garten",
+    alt: "Eine Schubkarre mit Heckenschnitt steht auf einem Gartenweg zwischen Backsteinhäusern.",
   },
   {
-    src: "/services/entruempelung.jpg",
+    src: "/services/entruempelung.webp",
+    srcSet: "/services/entruempelung-480.webp 480w, /services/entruempelung.webp 1152w",
+    width: 1152,
+    height: 768,
     title: "Entrümpelung",
     detail: "Geordnet angepackt",
-    alt: "Zwei Mitarbeiter tragen bei einer Entrümpelung gemeinsam ein Möbelstück aus einer Garage",
+    alt: "Kartons, ein Holzstuhl und eine Sackkarre in einem teilweise geräumten Keller.",
   },
   {
-    src: "/services/transport.jpg",
+    src: "/services/transport.webp",
+    srcSet: "/services/transport-480.webp 480w, /services/transport.webp 1152w",
+    width: 1152,
+    height: 768,
     title: "Transport",
     detail: "Geschützt verladen",
-    alt: "Zwei Mitarbeiter verladen ein geschütztes Möbelstück in einen Transporter",
+    alt: "Eine gesicherte Kommode im offenen Laderaum eines Transporters.",
   },
   {
-    src: "/services/hochdruckreinigung.jpg",
+    src: "/services/hochdruckreinigung.webp",
+    srcSet: "/services/hochdruckreinigung-480.webp 480w, /services/hochdruckreinigung.webp 1200w",
+    width: 1200,
+    height: 800,
     title: "Hochdruckreinigung",
     detail: "Sichtbar sauber",
-    alt: "Professionelle Hochdruckreinigung einer gepflasterten Terrasse",
+    alt: "Ein runder Flächenreiniger auf nassem Hofpflaster vor einer Backsteinmauer.",
   },
 ];
 
@@ -140,7 +157,7 @@ const faqs = [
   {
     question: "In welchem Gebiet ist N-Service im Einsatz?",
     answer:
-      "Der Schwerpunkt liegt in Bottrop-Kirchhellen und der näheren Umgebung, darunter Bottrop, Gladbeck, Dorsten und angrenzende Orte im nördlichen Ruhrgebiet.",
+      "Der Schwerpunkt liegt in Bottrop-Kirchhellen und der näheren Umgebung, dazu gehören das übrige Bottrop, Gladbeck, Dorsten und Gelsenkirchen.",
   },
   {
     question: "Wie erhalte ich ein Angebot?",
@@ -167,21 +184,38 @@ const faqs = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+  "@id": `${siteUrl}/#betrieb`,
   name: "N-Service",
+  logo: `${siteUrl}/favicon.png`,
+  image: `${siteUrl}/og.jpg`,
   description:
     "Service rund ums Haus: Entrümpelung, Gartenpflege, Reinigung, Hausmeisterservice und Transporte.",
-  url: "https://n-service-bottrop.de",
+  url: siteUrl,
   telephone: "+491792273411",
   email: "info@n-service-bottrop.de",
   founder: { "@type": "Person", name: "Viktor Nesterenko" },
   areaServed: ["Bottrop", "Kirchhellen", "Gladbeck", "Dorsten", "Gelsenkirchen"],
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Feldhausener Straße 140",
+    postalCode: "46244",
     addressLocality: "Bottrop",
     addressRegion: "Nordrhein-Westfalen",
     addressCountry: "DE",
   },
-  knowsAbout: services.map((service) => service.title),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Leistungen von N-Service",
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        "@id": `${siteUrl}/leistungen/${service.slug}#leistung`,
+        name: service.title,
+        url: `${siteUrl}/leistungen/${service.slug}`,
+      },
+    })),
+  },
 };
 
 const faqJsonLd = {
@@ -213,13 +247,13 @@ export default function Home() {
         </a>
         <nav aria-label="Hauptnavigation">
           <a href="#leistungen">Leistungen</a>
-          <a href="#einsatz">Einsätze</a>
+          <a href="#vorher-nachher">Vorher &amp; Nachher</a>
           <a href="#ablauf">Ablauf</a>
           <a href="#gebiet">Einsatzgebiet</a>
           <a href="#faq">FAQ</a>
         </nav>
         <a className="header-call" href="tel:+491792273411">
-          Jetzt anrufen <span aria-hidden="true">↗</span>
+          Jetzt anrufen
         </a>
       </header>
 
@@ -228,12 +262,13 @@ export default function Home() {
           <p className="eyebrow"><span /> Bottrop-Kirchhellen & Umgebung</p>
           <h1>Alles rund ums Haus.<br /><em>Aus einer Hand.</em></h1>
           <p className="hero-text">
-            Von der Entrümpelung bis zur Gartenpflege: N-Service packt an, wenn
-            es sauber, zügig und zuverlässig werden soll.
+            Viktor Nesterenko ist Ihr Ansprechpartner für Entrümpelung, Gartenpflege
+            und Hausmeisterservice in Bottrop. Auch für Reinigung und Transporte
+            können Sie ihn direkt anfragen.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="https://wa.me/491792273411?text=Hallo%20N-Service%2C%20ich%20m%C3%B6chte%20eine%20Leistung%20anfragen.">
-              Angebot per WhatsApp <span aria-hidden="true">↗</span>
+              <WhatsAppIcon /> Angebot per WhatsApp
             </a>
             <a className="button button-ghost" href="tel:+491792273411">+49 179 2273411</a>
           </div>
@@ -271,8 +306,8 @@ export default function Home() {
       <section className="section services" id="leistungen">
         <div className="section-heading">
           <p className="kicker">Leistungen</p>
-          <h2>Ein Ansprechpartner.<br />Viele Lösungen.</h2>
-          <p>Praktischer Service für Haus, Wohnung, Garten und Grundstück – direkt und unkompliziert organisiert.</p>
+          <h2>Unsere Leistungen<br />in Bottrop.</h2>
+          <p>Wählen Sie die passende Leistung. Auf jeder Seite erfahren Sie, welche Arbeiten wir übernehmen und welche Angaben für ein Angebot helfen.</p>
         </div>
         <div className="service-grid">
           {services.map((service) => (
@@ -286,7 +321,7 @@ export default function Home() {
               <ul>
                 {service.details.map((detail) => <li key={detail}>{detail}</li>)}
               </ul>
-              <small>{service.keywords}</small>
+              <a className="service-detail-link" href={`/leistungen/${service.slug}`}>{service.linkLabel}</a>
             </article>
           ))}
         </div>
@@ -295,19 +330,22 @@ export default function Home() {
             <span>?</span>
             <p><strong>Nicht sicher, welche Leistung passt?</strong> Ein Foto und zwei Sätze zur Aufgabe reichen für den ersten Kontakt.</p>
           </div>
-          <a href="https://wa.me/491792273411?text=Hallo%20N-Service%2C%20ich%20m%C3%B6chte%20mein%20Projekt%20kurz%20zeigen.">Projekt kurz zeigen <span aria-hidden="true">↗</span></a>
+          <a href="https://wa.me/491792273411?text=Hallo%20N-Service%2C%20ich%20m%C3%B6chte%20mein%20Projekt%20kurz%20zeigen.">Projekt per WhatsApp zeigen</a>
         </div>
       </section>
 
-      <section className="showcase" id="einsatz">
+      <div id="einsatz">
+        <GardenComparison />
+      </div>
+
+      <section className="showcase work-examples">
         <div className="showcase-heading">
           <div>
-            <p className="kicker">N-Service im Einsatz</p>
-            <h2>Arbeit, die man<br />sehen kann.</h2>
+            <h2>Weitere Einsatzbeispiele</h2>
           </div>
           <p>
-            Von Garten und Grundstück bis Keller und Transport – wir packen
-            dort an, wo praktische Hilfe gebraucht wird.
+            Die KI-generierten Beispielbilder zeigen typische Aufgaben aus der Gartenpflege,
+            der Entrümpelung, dem Transport und der Reinigung.
           </p>
         </div>
         <div className="showcase-grid">
@@ -315,9 +353,11 @@ export default function Home() {
             <figure className={`showcase-card card-${index + 1}`} key={image.src}>
               <img
                 src={image.src}
+                srcSet={image.srcSet}
+                sizes={`(max-width: 760px) calc(100vw - 44px), (max-width: 1000px) 45vw, ${index === 0 ? "min(53vw, 745px)" : index === 1 ? "min(38vw, 530px)" : "min(30vw, 420px)"}`}
                 alt={image.alt}
-                width="1536"
-                height="1024"
+                width={image.width}
+                height={image.height}
                 loading="lazy"
                 decoding="async"
               />
@@ -335,7 +375,7 @@ export default function Home() {
         <div className="process-intro">
           <p className="kicker">So einfach geht&apos;s</p>
           <h2>Kurze Wege.<br />Klare Absprachen.</h2>
-          <a href="https://wa.me/491792273411?text=Hallo%20N-Service%2C%20ich%20m%C3%B6chte%20eine%20Leistung%20anfragen.">Projekt anfragen <span>↗</span></a>
+          <a href="https://wa.me/491792273411?text=Hallo%20N-Service%2C%20ich%20m%C3%B6chte%20eine%20Leistung%20anfragen.">Per WhatsApp anfragen</a>
         </div>
         <ol className="steps">
           <li><span>01</span><div><strong>Anfrage senden</strong><p>Aufgabe kurz per WhatsApp, Telefon oder E-Mail beschreiben.</p></div></li>
@@ -363,12 +403,13 @@ export default function Home() {
           <p className="kicker">Lokal für Sie da</p>
           <h2>Service in Bottrop-Kirchhellen und Umgebung.</h2>
           <p>
-            N-Service ist Ihr direkter Ansprechpartner für Arbeiten rund ums Haus
-            im nördlichen Ruhrgebiet. Kurze Abstimmung, persönlicher Kontakt und
-            ein passender Termin – ohne unnötige Umwege.
+            Von Kirchhellen aus übernimmt N-Service Aufträge in ganz Bottrop sowie in
+            Gladbeck, Dorsten und Gelsenkirchen. Nennen Sie bei der Anfrage Ihren
+            Stadtteil oder Ihre Postleitzahl. Bei Abholungen helfen die Start- und
+            Zieladresse, um die Fahrt zu planen.
           </p>
           <div className="locations" aria-label="Einsatzorte">
-            <span>Bottrop</span><span>Kirchhellen</span><span>Gladbeck</span><span>Dorsten</span><span>Gelsenkirchen</span><span>Umgebung</span>
+            <span>Bottrop</span><span>Kirchhellen</span><span>Gladbeck</span><span>Dorsten</span><span>Gelsenkirchen</span>
           </div>
         </div>
         <div className="local-graphic" aria-hidden="true">
@@ -400,7 +441,7 @@ export default function Home() {
         <h2>Was können wir<br /><em>für Sie anpacken?</em></h2>
         <p>Schreiben Sie kurz, worum es geht. Fotos helfen bei einer schnellen Einschätzung.</p>
         <div className="contact-actions">
-          <a className="button button-light" href="https://wa.me/491792273411?text=Hallo%20N-Service%2C%20ich%20m%C3%B6chte%20eine%20Leistung%20anfragen.">WhatsApp öffnen <span>↗</span></a>
+          <a className="button button-light" href="https://wa.me/491792273411?text=Hallo%20N-Service%2C%20ich%20m%C3%B6chte%20eine%20Leistung%20anfragen."><WhatsAppIcon /> WhatsApp öffnen</a>
           <a className="contact-link" href="tel:+491792273411">+49 179 2273411</a>
           <a className="contact-link" href="mailto:info@n-service-bottrop.de">info@n-service-bottrop.de</a>
         </div>
@@ -409,13 +450,15 @@ export default function Home() {
       <footer>
         <div className="footer-brand"><span className="brand-mark">N<span>✓</span></span><span>N-SERVICE</span></div>
         <p>Entrümpelung · Garten · Reinigung · Hausmeisterservice · Transporte</p>
-        <div><span>Viktor Nesterenko · Inhaber</span><span>Bottrop-Kirchhellen & Umgebung</span><span>Termine nach Vereinbarung</span></div>
+        <div className="footer-details"><span>Viktor Nesterenko · Inhaber</span><span>Bottrop-Kirchhellen & Umgebung</span><span>Termine nach Vereinbarung</span></div>
+        <div className="footer-bottom">
+          <LegalLinks />
+          <PhinixCredit />
+        </div>
       </footer>
 
-      <PhinixBanner />
-
       <a className="mobile-whatsapp" href="https://wa.me/491792273411?text=Hallo%20N-Service%2C%20ich%20m%C3%B6chte%20eine%20Leistung%20anfragen." aria-label="N-Service per WhatsApp kontaktieren">
-        WhatsApp <span>↗</span>
+        <WhatsAppIcon /> WhatsApp
       </a>
     </main>
   );
