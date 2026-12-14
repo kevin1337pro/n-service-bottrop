@@ -144,12 +144,6 @@ h2 { font-size: clamp(42px, 5.4vw, 76px); letter-spacing: -.055em; line-height: 
   padding: 125px max(5vw, calc((100vw - 1280px) / 2));
   background: var(--ink); color: #fff;
 }
-.showcase-heading {
-  display: grid; grid-template-columns: 1.2fr .8fr; gap: 8vw;
-  align-items: end; margin-bottom: 60px;
-}
-.showcase-heading .kicker { color: #a9afa9; margin: 0 0 32px; }
-.showcase-heading > p { color: #a8ada8; line-height: 1.65; max-width: 460px; margin: 0 0 5px; }
 .showcase-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
 .showcase-card {
   position: relative; grid-column: span 4; min-height: 345px; margin: 0;
@@ -264,8 +258,10 @@ footer > p { text-transform: uppercase; letter-spacing: .09em; margin: 30px 0; }
 .legal-links a:hover, .legal-links a:focus-visible { color: var(--green-bright); text-decoration: underline; text-underline-offset: .25em; }
 .footer-bottom .phinix-credit { margin-top: 0; }
 .work-examples { padding-top: 0; }
-.work-examples .showcase-heading { margin: 0 0 30px; padding-top: 42px; border-top: 1px solid #ffffff25; }
-.work-examples h2 { font-size: clamp(2rem, 3.2vw, 3.125rem); line-height: 1.1; }
+.work-examples h2 {
+  margin: 0 0 30px; padding-top: 42px; border-top: 1px solid #ffffff25;
+  font-size: clamp(2rem, 3.2vw, 3.125rem); line-height: 1.1;
+}
 .mobile-whatsapp { display: none; }
 
 .phinix-credit { display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; min-height: 44px; color: #d3d6d3; font-size: 12px; }
@@ -300,7 +296,6 @@ footer > p { text-transform: uppercase; letter-spacing: .09em; margin: 30px 0; }
   .service-item { min-height: 440px; }
   .service-note { align-items: flex-start; flex-direction: column; }
   .showcase { padding: 0 22px 85px; }
-  .showcase-heading { grid-template-columns: 1fr; gap: 25px; }
   .showcase-grid { grid-template-columns: 1fr; }
   .showcase-card, .showcase-card.card-1, .showcase-card.card-2, .showcase-card:last-child { grid-column: auto; min-height: 365px; }
   .process { grid-template-columns: 1fr; padding: 85px 22px; }

@@ -13,14 +13,16 @@ const rooms = [
   },
   {
     id: "esszimmer",
-    source: "compact",
+    source: "wide",
+    enhanced: true,
     title: "Esszimmer",
     before: "Ein Esstisch mit Stühlen steht auf einem Teppich vor der Schrankwand.",
     after: "Das Esszimmer ist leer und das Parkett ist wieder zu sehen.",
   },
   {
     id: "keller",
-    source: "compact",
+    source: "wide",
+    enhanced: true,
     title: "Keller",
     before: "Schränke und ein Tisch mit Geschirr und Flaschen füllen den Kellerraum.",
     after: "Die Möbel und Gegenstände sind entfernt. Der Betonboden ist frei.",
@@ -82,14 +84,13 @@ type Project = (typeof galleries.alle.projects)[number];
 
 const dimensions = {
   tall: { width: 1448, height: 1086 },
-  compact: { width: 720, height: 360 },
+  thumbnail: { width: 720, height: 360 },
   wide: { width: 1600, height: 800 },
   separate: { width: 1600, height: 1200 },
 };
 
 function Comparison({ project }: { project: Project }) {
   const separate = project.source === "separate";
-  const compact = project.source === "compact";
   const [split, setSplit] = useState(50);
   const [manual, setManual] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
@@ -128,17 +129,6 @@ function Comparison({ project }: { project: Project }) {
 
   return (
     <div className={styles.frame} ref={frame}>
-      {compact && (
-        <svg width="0" height="0" aria-hidden="true" focusable="false">
-          <defs>
-            {/* Sharpen the small originals at display size without replacing photo details. */}
-            <filter id="vergleich-schaerfe" colorInterpolationFilters="sRGB">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="soft" />
-              <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.65" k3="-0.65" />
-            </filter>
-          </defs>
-        </svg>
-      )}
       {(["nachher", "vorher"] as const).map((side) => {
         const before = side === "vorher";
         const suffix = separate ? `-${side}` : project.source === "wide" ? "-1600" : "";
@@ -151,7 +141,6 @@ function Comparison({ project }: { project: Project }) {
             <img
               className={separate ? styles.full : before ? styles.left : styles.right}
               data-format={project.source}
-              style={compact ? { filter: "url(#vergleich-schaerfe)" } : undefined}
               src={`/einsaetze/${project.id}${suffix}.jpg`}
               alt={before ? "Vorher. " + project.before : "Nachher. " + project.after}
               {...dimensions[project.source]}
@@ -196,15 +185,22 @@ export default function ProjectComparison({ service = "alle" }: { service?: keyo
       </div>
       <Comparison key={project.id} project={project} />
       <div className={styles.selection}>
-        <h3 aria-live="polite">{project.title}</h3>
+        <div className={styles.caption}>
+          <h3 aria-live="polite">{project.title}</h3>
+          {"enhanced" in project && project.enhanced && (
+            <a href={`/einsaetze/${project.id}.jpg`}
+              target="_blank" rel="noopener noreferrer"
+              aria-label={`Original ansehen – ${project.title} in neuem Tab öffnen`}>Original ansehen</a>
+          )}
+        </div>
         <div className={styles.thumbs} role="group" aria-label="Motiv auswählen">
           {projects.map((item) => (
             <button type="button" key={item.id} aria-pressed={project === item}
               aria-label={item.title} title={item.title} onClick={() => setProject(item)}>
               <img src={`/einsaetze/${item.id}.jpg`} alt="" loading="lazy"
                 data-format={item.source}
-                {...(item.source === "tall" ? dimensions.tall : dimensions.compact)}
-                className={item.source === "tall" || item.source === "compact" ? styles.left : styles.right} />
+                {...(item.source === "tall" ? dimensions.tall : dimensions.thumbnail)}
+                className={rooms.some((room) => room.id === item.id) ? styles.left : styles.right} />
             </button>
           ))}
         </div>

@@ -339,15 +339,7 @@ export default function Home() {
       </div>
 
       <section className="showcase work-examples">
-        <div className="showcase-heading">
-          <div>
-            <h2>Weitere Einsatzbeispiele</h2>
-          </div>
-          <p>
-            Die KI-generierten Beispielbilder zeigen typische Aufgaben aus der Gartenpflege,
-            der Entrümpelung, dem Transport und der Reinigung.
-          </p>
-        </div>
+        <h2>Weitere Einsatzbeispiele</h2>
         <div className="showcase-grid">
           {workImages.map((image, index) => (
             <figure className={`showcase-card card-${index + 1}`} key={image.src}>
